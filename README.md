@@ -1,12 +1,16 @@
 # Case Interview — Quiz et avis (180DC)
 
-Site de fin de formation : un quiz de 5 questions corrigé en direct, les 5 points essentiels à retenir, puis un lien vers le formulaire d'avis (Monday).
+Site de fin de formation de 180 DC ECC : un quiz de 5 questions corrigé en direct, les 5 points essentiels à retenir, puis un lien vers le formulaire d'avis (Monday).
 
 Tout le site tient dans `index.html`. Il est publié avec GitHub Pages.
 
-## Activer le bouton du formulaire
+## Formulaire d'avis
 
-Dans `index.html`, colle le lien du formulaire Monday dans `const FORM_URL = "";`.
+Le bouton « Donner mon avis » ouvre le formulaire Monday « Ton avis sur la formation ». Son lien est dans `const FORM_URL` en haut du script de `index.html`.
+
+## Charte graphique
+
+Couleurs et police de la stratégie de communication 180 DC ECC : vert foncé `#183420`, vert accent `#8cc63f`, vert affiche `#78ab37`, blanc cassé `#f3f6fa`, police Nunito Sans. Le logo pour fond sombre (`assets/logo-white.webp`) et le globe (`assets/globe.webp`) sont tirés du logo officiel : remplace-les par les fichiers officiels si le pôle marketing les fournit.
 
 ## Activer le comptage (Google Sheet)
 
