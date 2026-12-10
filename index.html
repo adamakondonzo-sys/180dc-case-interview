@@ -45,6 +45,7 @@ h1 em,h2 em{font-style:normal;color:var(--acc)}
 .hero{position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:radial-gradient(90% 70% at 85% 100%,rgba(120,171,55,.22),transparent 60%),var(--bg)}
 #wave{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .globe{position:absolute;z-index:0;right:-14vw;bottom:-22vh;width:min(78vw,940px);aspect-ratio:1;pointer-events:none;will-change:transform}
+.mag{width:100%;height:100%;will-change:transform;transition:transform .6s ease-in-out}.mag.on{transition:transform .3s ease-out}
 .globe img{width:100%;height:100%;object-fit:contain;opacity:.9;animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(3deg) translateY(-18px)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(24,52,32,.92) 0%,rgba(24,52,32,.55) 45%,transparent 75%)}
@@ -69,12 +70,12 @@ h1{font-weight:900;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacin
 </style>
 <section class="hero" id="top">
   <canvas id="wave" aria-hidden="true"></canvas>
-  <div class="globe" id="globe" aria-hidden="true"><img src="assets/globe.webp" alt="" width="720" height="715"></div>
+  <div class="globe" id="globe" aria-hidden="true"><div class="mag" id="mag"><img src="assets/globe.webp" alt="" width="720" height="715"></div></div>
   <header>
     <a class="logo ap" style="--k:scale" href="#top"><img src="assets/logo-white.webp" alt="180 Degrees Consulting, École Centrale Casablanca" width="600" height="589"></a>
     <nav aria-label="Sections">
       <a class="ap" style="--d:.16s" href="#quiz">Le quiz</a>
-      <a class="ap" style="--d:.26s" href="#essentiel">L'essentiel</a>
+      <a class="ap" style="--d:.26s" href="#essentiel">À retenir</a>
       <a class="ap" style="--d:.36s" href="#avis">Ton avis</a>
     </nav>
   </header>
@@ -93,6 +94,42 @@ h1{font-weight:900;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacin
     <span class="stat ap" style="--d:1.36s"><b>1</b> formulaire pour construire la suite</span>
   </div>
   <span class="slogan" aria-hidden="true">Consulting for impact</span>
+</section>
+
+<style>
+/* Apparitions au défilement (fondu + glissement) */
+.fi{opacity:0;transform:translate(var(--fx,0),var(--fy,30px));transition:opacity .8s cubic-bezier(.25,.1,.25,1) var(--fd,0s),transform .8s cubic-bezier(.25,.1,.25,1) var(--fd,0s)}
+.fi.in{opacity:1;transform:none}
+/* Bandes de mots qui glissent avec le défilement */
+.marq{padding:clamp(72px,10vw,140px) 0 clamp(40px,5vw,64px);overflow:hidden;display:grid;gap:12px}
+.row{display:flex;gap:12px;width:max-content;will-change:transform}
+.tile{flex:none;display:inline-flex;align-items:center;gap:16px;height:clamp(72px,9vw,120px);padding:0 clamp(24px,3vw,40px);border-radius:20px;font-weight:900;font-size:clamp(22px,3.4vw,48px);letter-spacing:-.02em;white-space:nowrap;border:1.5px solid var(--line);background:rgba(243,246,250,.03)}
+.tile.a{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.tile.o{color:transparent;-webkit-text-stroke:1.5px rgba(243,246,250,.65)}
+.tile img{width:clamp(28px,3vw,42px);height:auto;flex:none}
+/* Texte qui s'allume lettre par lettre */
+.about{min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.about .wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(36px,5vw,60px)}
+.deco{position:absolute;width:clamp(110px,15vw,220px);opacity:.5;pointer-events:none}
+.deco.d1{top:6%;left:3%;transform:rotate(-24deg)}.deco.d2{bottom:6%;right:3%;transform:rotate(150deg)}
+.reveal{max-width:640px;font-size:clamp(20px,2.4vw,30px);line-height:1.5;font-weight:700;color:#fff}
+.reveal .w{display:inline-block;white-space:nowrap}
+.reveal .c{opacity:.18;transition:opacity .12s linear}
+.reveal .k{color:var(--acc)}
+@media(max-width:700px){.deco{opacity:.3}}
+</style>
+<section class="marq" id="marq" aria-label="Le vocabulaire du cas">
+  <div class="row" id="r1"></div>
+  <div class="row" id="r2"></div>
+</section>
+<section class="band about" id="esprit" aria-labelledby="esprit-t">
+  <img class="deco d1 fi" style="--fx:-80px;--fy:0" src="assets/globe.webp" alt="" aria-hidden="true">
+  <img class="deco d2 fi" style="--fx:80px;--fy:0;--fd:.15s" src="assets/globe.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="fi"><span class="label">L'esprit du cas</span><h2 id="esprit-t">Penser comme un <em>consultant.</em></h2></div>
+    <p class="reveal" id="reveal">Le conseil, ce n'est pas avoir la réponse tout de suite. C'est reformuler la question, la découper sans rien oublier, puis défendre une recommandation claire. C'est exactement ce qu'on a travaillé ensemble.</p>
+    <a class="btn solid fi" href="#quiz">Vérifier ce que j'ai retenu<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
 </section>
 
 <style>
@@ -123,39 +160,48 @@ h1{font-weight:900;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacin
 <section class="band" id="quiz" aria-labelledby="quiz-t">
   <div class="wrap">
     <div class="qhead">
-      <div><span class="label">Le quiz</span><h2 id="quiz-t">Cinq questions, <em>zéro piège.</em></h2></div>
+      <div class="fi"><span class="label">Le quiz</span><h2 id="quiz-t">Cinq questions, <em>zéro piège.</em></h2></div>
       <div class="prog" aria-live="polite"><p id="pt">Question 1 sur 5</p><div class="bar"><i id="pb"></i></div></div>
     </div>
-    <div class="card" id="stage"></div>
+    <div class="card fi" style="--fd:.1s" id="stage"></div>
   </div>
 </section>
 
 <style>
-#essentiel{border-top:1px solid var(--line);overflow:hidden}
-#essentiel::before{content:"";position:absolute;left:-18vw;top:8%;width:min(60vw,640px);aspect-ratio:1;background:url(assets/globe.webp) center/contain no-repeat;opacity:.07;transform:rotate(-20deg);pointer-events:none}
-.rules{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
-.rules li{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
-.rules .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);font-weight:900;font-size:17px;color:var(--muted);transition:all .8s ease}
-.rules p{font-size:clamp(19px,2vw,25px);line-height:1.35;font-weight:700;color:rgba(243,246,250,.28);transition:color 1.1s ease}
-.rules li.on p{color:#fff}.rules li.on .n{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-@media(max-width:600px){.rules li{grid-template-columns:44px 1fr;gap:12px}.rules .n{width:34px;height:34px;font-size:14px}}
+#essentiel{background:var(--off);color:var(--bg);border-radius:60px 60px 0 0;padding-bottom:clamp(120px,14vw,200px)}
+#essentiel .label{color:var(--acc2)}#essentiel h2 em{color:var(--acc2)}
+#essentiel .lede{color:rgba(24,52,32,.7);max-width:560px;margin-top:16px}
+.stack{margin-top:clamp(40px,6vw,80px)}
+.slot{height:78vh;min-height:520px}
+.rc{position:sticky;top:calc(96px + var(--i)*28px);transform-origin:50% 0;will-change:transform;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,3vw,40px);align-items:center;min-height:min(58vh,460px);padding:clamp(22px,3.5vw,48px);border-radius:clamp(32px,4vw,56px);background:var(--bg);color:#fff;border:2px solid rgba(140,198,63,.35);box-shadow:0 -10px 40px rgba(24,52,32,.18);overflow:hidden}
+.rc::after{content:"";position:absolute;right:-12%;bottom:-30%;width:55%;aspect-ratio:1;background:url(assets/globe.webp) center/contain no-repeat;opacity:.06;pointer-events:none}
+.rc .num{font-weight:900;font-size:clamp(64px,10vw,140px);line-height:.85;color:var(--acc);letter-spacing:-.04em}
+.rc h3{font-size:clamp(22px,2.6vw,34px);font-weight:900;line-height:1.15;margin-top:18px;text-wrap:balance}
+.rc p{margin-top:12px;color:var(--muted);font-size:clamp(16px,1.4vw,19px);max-width:46ch}
+.viz{position:relative;z-index:1;height:100%;min-height:220px;border-radius:clamp(24px,3vw,40px);background:rgba(243,246,250,.05);border:1px solid var(--line);display:grid;place-items:center;padding:24px}
+.viz svg{width:100%;max-width:340px;height:auto}
+@media(max-width:760px){#essentiel{border-radius:36px 36px 0 0}.rc{grid-template-columns:1fr;top:calc(70px + var(--i)*16px);min-height:0}.viz{min-height:150px}.slot{height:auto;min-height:0;padding-bottom:24px}}
 </style>
 <section class="band" id="essentiel" aria-labelledby="ess-t">
   <div class="wrap">
-    <span class="label">À retenir</span>
-    <h2 id="ess-t">Si tu ne gardes que <em>cinq lignes,</em> garde celles-ci.</h2>
-    <ol class="rules" id="rules">
-      <li><span class="n">1</span><p>Un entretien conseil, c'est un cas résolu à voix haute : on reformule et on clarifie avant de structurer.</p></li>
-      <li><span class="n">2</span><p>Les cas se rangent en deux familles : Quantitative Assessments (2 formats) et Hypothetical Situation (5 formats).</p></li>
-      <li><span class="n">3</span><p>L'issue tree découpe la question principale en sous-questions de plus en plus précises.</p></li>
-      <li><span class="n">4</span><p>MECE : Mutually Exclusive, Collectively Exhaustive. Pas de chevauchement, rien d'oublié.</p></li>
-      <li><span class="n">5</span><p>Profit = revenus − coûts. Une baisse de profit vient d'une baisse des revenus, d'une hausse des coûts, ou des deux.</p></li>
-    </ol>
+    <div class="fi"><span class="label">À retenir</span><h2 id="ess-t">Cinq réflexes, <em>le strict minimum.</em></h2><p class="lede">Si tu ne gardes que cinq choses de la séance, garde celles-ci.</p></div>
+    <div class="stack" id="stack">
+      <div class="slot"><article class="rc" style="--i:0"><div><div class="num">01</div><h3>Reformuler avant de structurer</h3><p>Un entretien conseil, c'est un cas résolu à voix haute : on reformule et on clarifie avant de structurer.</p></div>
+        <div class="viz"><svg viewBox="0 0 320 200" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="20" y="30" width="170" height="70" rx="22" stroke="#f3f6fa" opacity=".5"/><path d="M60 100l-10 22 30-22" stroke="#f3f6fa" opacity=".5"/><path d="M48 58h110M48 76h70" stroke="#f3f6fa" opacity=".5"/><rect x="130" y="110" width="170" height="70" rx="22" stroke="#8cc63f"/><path d="M262 180l10 18-30-18" stroke="#8cc63f"/><path d="M158 138h110M158 156h60" stroke="#8cc63f"/></svg></div></article></div>
+      <div class="slot"><article class="rc" style="--i:1"><div><div class="num">02</div><h3>Deux familles de cas</h3><p>Quantitative Assessments (2 formats) et Hypothetical Situation (5 formats).</p></div>
+        <div class="viz"><svg viewBox="0 0 320 200" fill="none" stroke-width="3" aria-hidden="true"><rect x="20" y="40" width="110" height="120" rx="26" stroke="#f3f6fa" opacity=".6"/><circle cx="58" cy="100" r="12" fill="#f3f6fa" opacity=".6" stroke="none"/><circle cx="92" cy="100" r="12" fill="#f3f6fa" opacity=".6" stroke="none"/><rect x="150" y="40" width="150" height="120" rx="26" stroke="#8cc63f"/><g fill="#8cc63f" stroke="none"><circle cx="185" cy="82" r="11"/><circle cx="225" cy="82" r="11"/><circle cx="265" cy="82" r="11"/><circle cx="205" cy="120" r="11"/><circle cx="245" cy="120" r="11"/></g></svg></div></article></div>
+      <div class="slot"><article class="rc" style="--i:2"><div><div class="num">03</div><h3>L'issue tree</h3><p>Il découpe la question principale en sous-questions de plus en plus précises.</p></div>
+        <div class="viz"><svg viewBox="0 0 320 200" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="20" y="82" width="70" height="36" rx="12" fill="#8cc63f" stroke="none"/><path d="M90 100h24M114 50v100M114 50h26M114 150h26" stroke="#f3f6fa" opacity=".6"/><rect x="140" y="34" width="60" height="32" rx="11" stroke="#8cc63f"/><rect x="140" y="134" width="60" height="32" rx="11" stroke="#8cc63f"/><path d="M200 50h16M216 26v48M216 26h20M216 74h20M200 150h16M216 126v48M216 126h20M216 174h20" stroke="#f3f6fa" opacity=".6"/><g stroke="#f3f6fa" opacity=".8"><rect x="236" y="16" width="64" height="20" rx="8"/><rect x="236" y="64" width="64" height="20" rx="8"/><rect x="236" y="116" width="64" height="20" rx="8"/><rect x="236" y="164" width="64" height="20" rx="8"/></g></svg></div></article></div>
+      <div class="slot"><article class="rc" style="--i:3"><div><div class="num">04</div><h3>MECE</h3><p>Mutually Exclusive, Collectively Exhaustive : pas de chevauchement, rien d'oublié.</p></div>
+        <div class="viz"><svg viewBox="0 0 320 200" fill="none" stroke-width="3" aria-hidden="true"><rect x="40" y="20" width="240" height="160" rx="24" stroke="#f3f6fa" opacity=".55"/><path d="M160 20v160M40 100h240" stroke="#f3f6fa" opacity=".55"/><rect x="52" y="32" width="96" height="56" rx="14" fill="#8cc63f" stroke="none"/><rect x="172" y="32" width="96" height="56" rx="14" fill="#8cc63f" opacity=".75" stroke="none"/><rect x="52" y="112" width="96" height="56" rx="14" fill="#8cc63f" opacity=".55" stroke="none"/><rect x="172" y="112" width="96" height="56" rx="14" fill="#8cc63f" opacity=".35" stroke="none"/></svg></div></article></div>
+      <div class="slot"><article class="rc" style="--i:4"><div><div class="num">05</div><h3>Profit = revenus − coûts</h3><p>Une baisse de profit vient d'une baisse des revenus, d'une hausse des coûts, ou des deux.</p></div>
+        <div class="viz"><svg viewBox="0 0 320 200" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="110" y="16" width="100" height="40" rx="14" fill="#8cc63f" stroke="none"/><path d="M160 56v26M80 82h160M80 82v24M240 82v24" stroke="#f3f6fa" opacity=".6"/><rect x="20" y="106" width="120" height="40" rx="14" stroke="#8cc63f"/><rect x="180" y="106" width="120" height="40" rx="14" stroke="#8cc63f"/><path d="M80 158v26M70 174l10 10 10-10" stroke="#f3f6fa"/><path d="M240 184v-26M230 168l10-10 10 10" stroke="#f3f6fa"/></svg></div></article></div>
+    </div>
   </div>
 </section>
 
 <style>
-#avis{border-top:1px solid var(--line);overflow:hidden;text-align:center;background:radial-gradient(70% 80% at 50% 120%,rgba(140,198,63,.2),transparent 65%),var(--bg)}
+#avis{position:relative;z-index:2;margin-top:-56px;border-radius:60px 60px 0 0;overflow:hidden;text-align:center;background:radial-gradient(70% 80% at 50% 120%,rgba(140,198,63,.2),transparent 65%),var(--bg)}
 #avis .wrap{max-width:760px}
 #avis .lede{margin:20px auto 0}
 #avis .acts{justify-content:center;margin-top:34px}
@@ -172,9 +218,9 @@ footer img{width:96px;height:auto;display:block}
 <section class="band" id="avis" aria-labelledby="avis-t">
   <div class="wrap">
     <span class="label">Ton avis</span>
-    <h2 id="avis-t">Quelques minutes pour <em>construire</em> la suite.</h2>
-    <p class="lede">Simulations d'entretien, cas complets en groupe, venue de professionnels du conseil : tes réponses décident des prochaines séances.</p>
-    <div class="acts"><a class="btn solid" id="formBtn" href="#avis" aria-disabled="true">Donner mon avis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+    <h2 id="avis-t" class="fi">Quelques minutes pour <em>construire</em> la suite.</h2>
+    <p class="lede fi" style="--fd:.1s">Simulations d'entretien, cas complets en groupe, venue de professionnels du conseil : tes réponses décident des prochaines séances.</p>
+    <div class="acts fi" style="--fd:.2s"><a class="btn solid" id="formBtn" href="#avis" aria-disabled="true">Donner mon avis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
     <p class="note" id="formNote">Le formulaire « Ton avis sur la formation » s'ouvre dans un nouvel onglet.</p>
   </div>
 </section>
@@ -248,7 +294,7 @@ function end(){
   pt.textContent="Terminé";pb.style.width="100%";track("quiz_fin",score);
   const msg=score===5?"Sans faute. Tu as les réflexes de base : la prochaine étape, c'est de les appliquer sur un cas complet, à voix haute."
     :score>=3?"Solide. Relis les points qui t'ont échappé, ils reviendront dans chaque cas."
-    :"C'est normal après une première séance. Les cinq points à retenir sont le strict minimum : relis-les une fois ce soir.";
+    :"C'est normal après une première séance. Les cinq réflexes juste en dessous sont le strict minimum : relis-les une fois ce soir.";
   stage.innerHTML='<div class="res"><span class="label">Ton score</span><div class="score ap" style="--k:pop;--d:0s">'+score+'<small> / 5</small></div><p>'+msg+'</p><div class="acts"><a class="btn solid" href="#avis">Donner mon avis</a><a class="btn ghost" href="#essentiel">Relire l\'essentiel</a><button class="btn ghost" id="again">Recommencer</button></div></div>';
 }
 stage.addEventListener("click",e=>{
@@ -263,17 +309,56 @@ document.addEventListener("keydown",e=>{
 });
 show();
 
-/* Les cinq lignes s'allument quand on les atteint. */
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("on");io.unobserve(en.target)}}),{rootMargin:"0px 0px -30% 0px"});
-document.querySelectorAll("#rules li").forEach(r=>io.observe(r));
+/* Apparitions au défilement. */
+const fio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");fio.unobserve(en.target)}}),{rootMargin:"50px 0px -8% 0px"});
+document.querySelectorAll(".fi").forEach(el=>fio.observe(el));
 
 /* Bouton du formulaire. */
 const fb=document.getElementById("formBtn");
 if(/^https:\/\//.test(FORM_URL)){fb.href=FORM_URL;fb.removeAttribute("aria-disabled");fb.target="_blank";fb.rel="noopener";fb.addEventListener("click",()=>track("clic_formulaire"))}
 
-/* Le globe suit légèrement le défilement. */
-const gl=document.getElementById("globe"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!still)addEventListener("scroll",()=>{const y=scrollY;if(y<innerHeight*1.2)gl.style.transform="translateY("+(y*-.18)+"px) rotate("+(y*.02)+"deg)"},{passive:true});
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(still)document.querySelectorAll(".fi").forEach(el=>el.classList.add("in"));
+
+/* Bandes de mots : trois copies de chaque rangée pour un défilement continu. */
+const W1=["Market sizing","Rentabilité","Entrée sur un marché","Pricing","Fusion-acquisition","Croissance","Lancement de produit"];
+const W2=["Reformuler","Clarifier","Structurer","Issue tree","MECE","Hypothèse","Calculer","Synthétiser","Recommander"];
+const tiles=(arr,off)=>arr.map((t,k)=>{const c=(k+off)%3===0?"tile a":(k+off)%3===1?"tile":"tile o";return '<span class="'+c+'">'+(c==="tile"?'<img src="assets/globe.webp" alt="">':'')+t+'</span>'}).join("");
+const r1=document.getElementById("r1"),r2=document.getElementById("r2"),marq=document.getElementById("marq");
+r1.innerHTML=tiles(W1,0).repeat(3);r2.innerHTML=tiles(W2,1).repeat(3);
+
+/* Texte révélé lettre par lettre : les mots restent entiers, les mots clés passent en vert. */
+const rv=document.getElementById("reveal"),KEY=["reformuler","découper","recommandation"];
+rv.innerHTML=rv.textContent.trim().split(" ").map(w=>{const k=KEY.some(x=>w.toLowerCase().startsWith(x));return '<span class="w'+(k?" k":"")+'">'+[...w].map(ch=>'<span class="c">'+ch+'</span>').join("")+'</span>'}).join(" ");
+const chars=[...rv.querySelectorAll(".c")];
+if(still)chars.forEach(c=>c.style.opacity=1);
+
+/* Cartes empilées : chaque carte rétrécit un peu quand les suivantes arrivent. */
+const stack=document.getElementById("stack"),cards=[...stack.querySelectorAll(".rc")];
+const gl=document.getElementById("globe");
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let ticking=false;
+function frame(){
+  ticking=false;const vh=innerHeight,y=scrollY;
+  if(y<vh*1.2)gl.style.transform="translateY("+(y*-.18)+"px) rotate("+(y*.02)+"deg)";
+  const mt=marq.getBoundingClientRect();
+  if(mt.bottom>-200&&mt.top<vh+200){const off=(vh-mt.top)*.3;r1.style.transform="translateX("+(off-r1.scrollWidth/3)+"px)";r2.style.transform="translateX("+(-(off)-200)+"px)"}
+  const rr=rv.getBoundingClientRect(),p=clamp((vh*.8-rr.top)/(rr.height+vh*.6),0,1),n=chars.length;
+  if(rr.bottom>-100&&rr.top<vh+100)chars.forEach((c,k)=>{c.style.opacity=(.18+.82*clamp((p*n-k),0,1)).toFixed(3)});
+  const sr=stack.getBoundingClientRect(),sp=clamp(-sr.top/(sr.height-vh),0,1),N=cards.length;
+  if(innerWidth>760)cards.forEach((c,k)=>{const t=1-(N-1-k)*.03,a=k/N,q=clamp((sp-a)/(1-a),0,1);c.style.transform="scale("+(1+(t-1)*q).toFixed(4)+")"});
+  else cards.forEach(c=>c.style.transform="");
+}
+if(!still){addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});addEventListener("resize",frame);frame()}
+
+/* Effet aimant : le globe suit doucement la souris quand elle s'en approche. */
+const mag=document.getElementById("mag");
+if(!still&&matchMedia("(pointer:fine)").matches)addEventListener("mousemove",e=>{
+  const b=mag.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,pad=150;
+  const inside=e.clientX>b.left-pad&&e.clientX<b.right+pad&&e.clientY>b.top-pad&&e.clientY<b.bottom+pad;
+  if(inside){mag.classList.add("on");mag.style.transform="translate3d("+((e.clientX-cx)/6)+"px,"+((e.clientY-cy)/6)+"px,0)"}
+  else{mag.classList.remove("on");mag.style.transform="translate3d(0,0,0)"}
+},{passive:true});
 
 /* La vague : des lignes fines vert accent qui se resserrent, comme une structure qui se forme. */
 const cv=document.getElementById("wave"),cx=cv.getContext("2d");
